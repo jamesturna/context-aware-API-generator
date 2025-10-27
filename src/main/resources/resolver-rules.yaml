@@ -1,0 +1,19 @@
+rules:
+  - code: ext.password->security
+    when:
+      hasFieldNameMatches: "(?i)^password$"
+    then:
+      set: { security: true }
+
+  - code: ext.nameSensitive->security
+    when:
+      entityNameMatches: ".*Sensitive.*"
+    then:
+      set: { security: true }
+
+  - code: ext.readOnly->caching
+    when:
+      contextKey: "readOnly"
+      contextEquals: true
+    then:
+      set: { caching: true }
